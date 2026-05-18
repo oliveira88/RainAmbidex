@@ -29,9 +29,13 @@ A Rain World mod that allows independent throwing for each hand. Instead of X th
 
 ### Setup
 
-1. Copy `GameLibs.props.template` to `GameLibs.props`
-2. Set `RainWorldPath` to your Rain World installation path
-3. Get the required DLLs from game folder and place them in `/lib`:
+1. Open `GameLibs.props` and set `RainWorldPath` to your Rain World installation path:
+
+```sh
+C:\Program Files (x86)\Steam\steamapps\common\Rain World
+```
+
+2. Get the required DLLs from game folder and place them in `/lib`:
 
 **Game DLLs** (`Rain World\RainWorld_Data\Managed\`):
 
@@ -52,4 +56,4 @@ A Rain World mod that allows independent throwing for each hand. Instead of X th
 - `improved-input-config\plugins\ImprovedInput.dll`
 - `improved-input-config\plugins\ImprovedInput.xml`
 
-4. Build the project
+3. Build the project
