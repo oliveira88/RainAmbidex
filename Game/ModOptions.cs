@@ -23,7 +23,7 @@ namespace RainAmbidex
             float offsetY = 0f;
 
             UIQueue.InitializeQueues(tab, 0f, ref offsetY,
-                new OpLabel.Queue("Dual Throwing", FLabelAlignment.Center, true),
+                new OpLabel.Queue("Rain Ambidex", FLabelAlignment.Center, true),
                 new OpCheckBox.Queue(Enabled),
                 new OpLabelLong.Queue("Allows independent throwing for left and right hands.", 40f));
         }

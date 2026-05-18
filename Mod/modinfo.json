@@ -1,12 +1,12 @@
 {
-  "id": "oliveira88.dualthrowing",
-  "name": "Dual Throwing",
+  "id": "oliveira88.rainambidex",
+  "name": "Rain Ambidex",
   "version": "1.0.0",
   "authors": "Oliveira",
   "target_game_version": "v1.11.8",
   "description": "Allows independent throwing for left and right hands",
-  "tags": [ "Gameplay Mechanics" ],
-  "requirements": [ "improved-input-config" ],
+  "tags": ["Gameplay Mechanics"],
+  "requirements": ["improved-input-config"],
   "requirements_names": [],
   "checksum_override_version": false
 }

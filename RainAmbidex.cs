@@ -5,8 +5,8 @@ namespace RainAmbidex
     [BepInPlugin(PLUGIN_GUID, PLUGIN_NAME, PLUGIN_VERSION)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string PLUGIN_GUID = "oliveira88.dualthrowing";
-        public const string PLUGIN_NAME = "Dual Throwing";
+        public const string PLUGIN_GUID = "oliveira88.rainambidex";
+        public const string PLUGIN_NAME = "Rain Ambidex";
         public const string PLUGIN_VERSION = "1.0.0";
         public bool IsInit;
         public static ModOptions Options;

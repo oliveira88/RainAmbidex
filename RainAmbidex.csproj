@@ -50,7 +50,7 @@
 		</ItemGroup>
 		<Copy Condition="'$(RainWorldPath)' != ''"
 			  SourceFiles="@(ModFiles)"
-			  DestinationFolder="$(RainWorldPath)\RainWorld_Data\StreamingAssets\mods\oliveira88.dualthrowing\%(RecursiveDir)"
+			  DestinationFolder="$(RainWorldPath)\RainWorld_Data\StreamingAssets\mods\oliveira88.rainambidex\%(RecursiveDir)"
         OverwriteReadOnlyFiles="true"
         SkipUnchangedFiles="false" />
 	</Target>
