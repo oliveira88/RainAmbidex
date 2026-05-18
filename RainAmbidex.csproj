@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <Import Project="GameLibs.props" Condition="Exists('GameLibs.props')" />
+  
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>RainAmbidex</RootNamespace>
+    <AssemblyName>RainAmbidex</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <Deterministic>true</Deterministic>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+  </PropertyGroup>
+  
+	<ItemGroup>
+		<Reference Include="lib\*.dll" Private="False" />
+	</ItemGroup>
+
+  <ItemGroup>
+		<None Remove=".gitattributes" />
+		<None Remove=".gitignore" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Include="RainAmbidex.cs" />
+		<Compile Include="Game\ModOptions.cs" />
+		<Compile Include="Game\InputConfig.cs" />
+		<Compile Include="Game\PlayerHooks.cs" />
+	</ItemGroup>
+  
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<MakeDir Directories="$(MSBuildProjectDirectory)\Mod\plugins" />
+		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\Mod\plugins" />
+		<ItemGroup>
+			<ModFiles Include="$(MSBuildProjectDirectory)\Mod\**\*.*" />
+		</ItemGroup>
+		<Copy Condition="'$(RainWorldPath)' != ''"
+			  SourceFiles="@(ModFiles)"
+			  DestinationFolder="$(RainWorldPath)\RainWorld_Data\StreamingAssets\mods\oliveira88.dualthrowing\%(RecursiveDir)"
+        OverwriteReadOnlyFiles="true"
+        SkipUnchangedFiles="false" />
+	</Target>
+ </Project>
